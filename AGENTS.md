@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Sign-in uses Lovable Auth (managed accounts); never call supabase.auth. Why: Supabase Auth cannot sign users in on this project.
+- Data access goes through server functions in src/lib/recipes.functions.ts with requireSupabaseAuth, so RLS runs as the user.
+- Recipe generation lives in src/lib/recipes.server.ts (AI gateway, openai/gpt-6-astra, structured JSON), and every result passes findAllergens in src/lib/recipe-schema.ts before reaching the user. Why: the allergen rule must not rely on the prompt alone.
+- Signed-in pages live under src/routes/_authenticated/; /generate redirects to /profile until a profile exists.
